@@ -24,7 +24,14 @@ function setMenu(open) {
   menu.setAttribute('aria-expanded', open)
 }
 
-menu.onclick = () => setMenu(!nav.classList.contains('open'))
+menu.onclick = () => {
+  const open = !nav.classList.contains('open')
+  setMenu(open)
+  if (open) nav.querySelector('a').focus({ preventScroll: true })
+}
+nav.addEventListener('focusout', event => {
+  if (!nav.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false)
+})
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false)
 })
@@ -40,13 +47,20 @@ const sections = Array.from(nav.querySelectorAll('a'), link => ({
 }))
 function highlightSection() {
   const atEnd = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2
-  const active = atEnd ? sections.at(-1) : sections.findLast(item => item.section.getBoundingClientRect().top <= 115)
+  let active = sections.findLast(item => item.section.getBoundingClientRect().top <= 115)
+  if (atEnd) {
+    // En pantallas altas, las dos últimas secciones comparten el final del desplazamiento.
+    const target = sections.find(item => item.link.hash === location.hash)
+    active = target && target.section.getBoundingClientRect().top >= 68 ? target : sections.at(-1)
+  }
   for (const item of sections) {
     if (item === active) item.link.setAttribute('aria-current', 'location')
     else item.link.removeAttribute('aria-current')
   }
 }
 window.addEventListener('scroll', highlightSection, { passive: true })
+window.addEventListener('hashchange', highlightSection)
+window.addEventListener('resize', highlightSection)
 
 function showProduct(product) {
   modal.querySelector('img').src = '/productos/' + product.image + '.webp'

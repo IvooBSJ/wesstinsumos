@@ -1,6 +1,6 @@
 :root {
   --navy: #063854;
-  --cyan: #00aabd;
+  --cyan: #0099ac;
   --display: 'Manrope Variable', sans-serif;
   color: var(--navy);
   font-family: 'DM Sans Variable', sans-serif;
@@ -147,7 +147,7 @@ footer svg { width: 18px; height: 18px }
   .product:hover img { transform: scale(1.06) }
 }
 @media (min-width: 1550px) {
-  .hero-photo { object-position: left 38%; width: min(57%, 980px) }
+  .hero-photo { object-position: left 26%; width: min(57%, 980px) }
 }
 @media (max-width: 1080px) {
   .wrap { width: 91% }
@@ -207,10 +207,16 @@ footer svg { width: 18px; height: 18px }
   .description svg { position: static; height: 18px }
 }
 @media (max-width: 390px) {
+  .info { padding: 21px }
+  .info .button { font-size: 14px; gap: 7px }
   .actions .button { padding-inline: 11px; font-size: 13px; gap: 6px }
   .actions svg { width: 17px }
   .top-contact { font-size: 0; gap: 0; margin-inline-end: 3px }
   .top-contact svg { width: 20px }
+}
+@media (max-width: 335px) {
+  .actions { gap: 7px }
+  .actions .button { padding-inline: 9px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
