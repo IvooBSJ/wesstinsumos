@@ -2,6 +2,7 @@ import '@fontsource-variable/manrope/index.css'
 import '@fontsource-variable/dm-sans/index.css'
 import './style.css'
 import { createIcons, ArrowDown, ArrowUpRight, Menu, Search, X,
+  ArrowUp, PackageCheck, MessagesSquare, ClipboardList,
   LayoutGrid, Hand, ShieldPlus, Bandage, Syringe, Stethoscope } from 'lucide'
 import { products } from './products.js'
 
@@ -116,5 +117,6 @@ empty.querySelector('button').onclick = () => {
 }
 
 createIcons({ icons: { ArrowDown, ArrowUpRight, Menu, Search, X,
+  ArrowUp, PackageCheck, MessagesSquare, ClipboardList,
   LayoutGrid, Hand, ShieldPlus, Bandage, Syringe, Stethoscope } })
 updateResults()
