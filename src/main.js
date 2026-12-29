@@ -134,3 +134,5 @@ createIcons({ icons: { ArrowDown, ArrowUpRight, Menu, Search, X,
   ArrowUp, PackageCheck, MessagesSquare, ClipboardList,
   LayoutGrid, Hand, ShieldPlus, Bandage, Syringe, Stethoscope } })
 updateResults()
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./effects.jsx')
